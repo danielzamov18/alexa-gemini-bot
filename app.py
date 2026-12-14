@@ -49,11 +49,11 @@ def obtener_respuesta_gemini(messages: list) -> str:
             },
             "contents": _convertir_historial_a_gemini(messages),
             "generationConfig": {
-                "maxOutputTokens": 350,
+                "maxOutputTokens": 180,
                 "temperature": 0.7
             }
         }
-        res = requests.post(url, json=payload, timeout=6.0)
+        res = requests.post(url, json=payload, timeout=7.5)
         res.raise_for_status()
         data = res.json()
         texto = (
